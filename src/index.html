@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackaMind 2025 - AutoMind</title>
+
+  <style>
+    :root {
+      --primary: #FA094E;
+      --wine: #940755;
+      --accent: #44055A;
+      --secondary: #03045E;
+      --dark: #100F0F;
+      --light: #F3F3F0;
+      --card: #FFFFFF;
+      --soft-gray: #E8E8E8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #fafafa, #f3f3f0);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(3, 4, 94, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--light);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: var(--light);
+      padding: 8rem 2rem 6rem;
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      background: linear-gradient(45deg, #FA094E, #940755);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme {
+      font-size: 1.6rem;
+      font-style: italic;
+      opacity: 0.95;
+    }
+
+    .section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.1rem;
+      margin-bottom: 2.5rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* DESAFIO */
+    .desafio-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .desafio-card strong {
+      font-size: 1.25rem;
+    }
+
+    /* CRONOGRAMA */
+    .timeline-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .timeline-item {
+      background: var(--card);
+      padding: 2rem 1.8rem;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .day-label {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(250, 9, 78, 0.08);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.3rem;
+    }
+
+    .timeline-line span {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .timeline-line {
+      margin-bottom: 0.6rem;
+    }
+
+    /* AVALIAÇÃO */
+    .criteria-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .criteria-table th {
+      background: linear-gradient(90deg, var(--primary), var(--wine));
+      color: var(--light);
+      padding: 1.2rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .criteria-table td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #eee;
+      font-size: 0.98rem;
+    }
+
+    /* PREMIAÇÃO */
+    .section-dark {
+      background: #02031f;
+      color: var(--light);
+    }
+
+    .highlight-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 18px;
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .highlight-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+
+    .prize-main {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .category-card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 1.8rem;
+      border-radius: 16px;
+      border: 1px solid rgba(250, 9, 78, 0.35);
+      text-align: center;
+    }
+
+    .category-card h3 {
+      color: #F3F3F0;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-card p {
+      color: #F3F3F0;
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    .all-participants-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 700px;
+      margin: 3rem auto 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .all-participants-card h3 {
+      font-size: 1.4rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .all-participants-card p {
+      font-size: 1rem;
+      color: var(--dark);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      background: #020310;
+      color: var(--light);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">Auto<span>Mind</span></div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#desafio">O Desafio</a></li>
+          <li><a href="#cronograma">Cronograma</a></li>
+          <li><a href="#avaliacao">Avaliação</a></li>
+          <li><a href="#premiacao">Premiação</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <h1>HackaMind 2025</h1>
+    <div class="theme">"Quem não lança hora, perde folga!"</div>
+  </section>
+
+  <section class="section" id="desafio">
+    <div class="section-inner">
+      <h2 class="section-title">O Desafio</h2>
+
+      <div class="desafio-card">
+        <p>
+          <strong>Como podemos incentivar e simplificar o lançamento de horas?</strong><br><br>
+          As equipes devem propor soluções práticas e inovadoras para tornar o registro de horas
+          mais intuitivo, engajante e integrado à rotina dos colaboradores.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cronograma">
+    <div class="section-inner">
+      <h2 class="section-title">Cronograma</h2>
+
+      <div class="timeline-wrapper">
+
+        <div class="timeline-item">
+          <div class="day-label">Dia 01 • Imersão & Criatividade</div>
+          <p class="timeline-line">
+            <span>08:00 – 08:30</span> • Abertura + Coffee Break
+          </p>
+          <p class="timeline-line">
+            <span>08:30 – 09:00</span> • Apresentação do desafio + Icebreak
+          </p>
+          <p class="timeline-line">
+            <span>09:00 – 10:00</span> • Caminho Criativo – Brainstorming mediado
+          </p>
+          <p class="timeline-line">
+            <span>10:00 – 12:00</span> • Desenvolvimento + Mentorias
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="day-label">Dia 02 • Foco, Pitch & Premiação</div>
+          <p class="timeline-line">
+            <span>08:00 – 08:30</span> • Reabertura + Relaxamento
+          </p>
+          <p class="timeline-line">
+            <span>08:30 – 11:00</span> • Desenvolvimento final + Elaboração do Pitch
+          </p>
+          <p class="timeline-line">
+            <span>11:00 – 11:30</span> • Apresentações finais
+          </p>
+          <p class="timeline-line">
+            <span>11:30 – 12:00</span> • Resultado e Premiação
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="avaliacao">
+    <div class="section-inner">
+      <h2 class="section-title">Critérios de Avaliação</h2>
+
+      <table class="criteria-table">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Descrição</th>
+            <th>Peso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inovação</td>
+            <td>Apresenta criatividade e solução original?</td>
+            <td>25%</td>
+          </tr>
+          <tr>
+            <td>Viabilidade</td>
+            <td>Pode ser implementado com recursos reais?</td>
+            <td>25%</td>
+          </tr>
+          <tr>
+            <td>Impacto</td>
+            <td>Resolve o problema de forma efetiva?</td>
+            <td>30%</td>
+          </tr>
+          <tr>
+            <td>Apresentação</td>
+            <td>Comunicação clara e envolvente da solução.</td>
+            <td>20%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="premiacao">
+    <div class="section-inner">
+      <h2 class="section-title">Premiação e Reconhecimento</h2>
+
+      <div class="highlight-card">
+        <h3>🎬 Prêmio Principal</h3>
+        <p class="prize-main">Noite Premium no Cinema</p>
+      </div>
+
+      <h3 style="text-align:center; margin-bottom:1.5rem;">Categorias Especiais</h3>
+
+      <div class="categories-grid">
+
+        <div class="category-card">
+          <h3>👥 Melhor Colaboração</h3>
+          <p>Reconhecimento à equipe com melhor trabalho coletivo.</p>
+          <p class="prize">Brinde Especial</p>
+        </div>
+
+        <div class="category-card">
+          <h3>🎤 Melhor Apresentação</h3>
+          <p>Para o pitch mais envolvente, criativo e claro.</p>
+          <p class="prize">Prêmio Surpresa</p>
+        </div>
+
+      </div>
+
+      <div class="all-participants-card">
+        <h3>🎁 Todos os Participantes Recebem</h3>
+        <p>📜 Certificado de Participação</p>
+        <p>🔑 Chaveiro Personalizado</p>
+        <!-- Brindes surpresa removido -->
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 AutoMind — HackaMind 2025 • "Quem não lança hora, perde folga!"</p>
+  </footer>
+
+</body>
+
+</html>
